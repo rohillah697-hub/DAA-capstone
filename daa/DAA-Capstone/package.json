@@ -1,0 +1,21 @@
+{
+  "name": "mini-courier-planner",
+  "version": "1.0.0",
+  "description": "Mini-Courier Planner — DAA Capstone Project (Phase 1 Prototype)",
+  "main": "dev-server.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js",
+    "test": "node tests/test_parcel_sorting.js && node tests/test_knapsack_comprehensive.js && node tests/test_phase2.js && node tests/test_graph_routing.js && node tests/test_integrated_pipeline.js",
+    "test:python": "python tests/test_parcel_sorting.py && python tests/test_knapsack_comprehensive.py && python tests/test_phase2.py && python tests/test_graph_routing.py && python tests/test_integrated_pipeline.py",
+    "benchmark": "python src/benchmark.py"
+  },
+  "keywords": [
+    "daa",
+    "capstone",
+    "courier-planner",
+    "algorithms"
+  ],
+  "author": "",
+  "license": "ISC"
+}

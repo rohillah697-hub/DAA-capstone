@@ -1,0 +1,19 @@
+# Mini-Courier Planner — DAA Capstone Project
+# Python Environment Requirements
+#
+# Minimum Supported Python Version: Python 3.8+
+# Recommended: Python 3.8, 3.9, 3.10, 3.11, or 3.12
+#
+# NOTE ON THIRD-PARTY PACKAGES:
+# The core algorithms (Merge Sort, 0/1 Knapsack DP, Dijkstra's Min-Heap,
+# Nearest-Neighbor TSP, 7-Stage Pipeline, and Empirical Benchmarking Harness)
+# are implemented using ONLY the Python Standard Library:
+#   - heapq       (Priority queue for Dijkstra's algorithm)
+#   - time        (time.perf_counter high-resolution benchmarking)
+#   - statistics  (Median and IQR metric aggregation)
+#   - csv, json   (Benchmark and dataset persistence)
+#   - typing      (Type annotations for algorithm contracts)
+#   - re, os, sys (Input validation, path resolution, test harness)
+#
+# Zero external pip packages are required to run the Python test suite
+# or execute the CLI benchmarking engine.

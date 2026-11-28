@@ -1,0 +1,13 @@
+parcel_id,weight,value,deadline,priority,delivery_location
+P001,5,800,10:30,High,C1
+P002,3,500,11:00,Medium,C2
+P003,7,1200,10:15,High,C3
+P004,4,600,12:00,Low,C1
+P005,2,300,10:45,Medium,C2
+P006,6,950,11:30,High,C4
+P007,1,250,09:45,Medium,C1
+P008,8,1100,13:00,Low,C5
+P009,3,700,10:00,High,C3
+P010,5,850,11:15,Medium,C2
+P011,2,400,12:30,Low,C4
+P012,4,750,10:20,High,C5

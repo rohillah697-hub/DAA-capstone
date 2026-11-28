@@ -1,0 +1,11 @@
+source,target,distance_km,road_name
+Depot,C1,4.0,North Corridor
+Depot,C2,2.0,Central Avenue
+Depot,C5,6.0,Eastern Ring Road
+C1,C2,2.0,Crossway Boulevard
+C1,C4,2.0,West Arterial
+C2,C3,3.0,Market Expressway
+C2,C4,4.0,Midtown Link
+C3,C4,4.0,South Connector
+C3,C5,3.0,Harbor Passage
+C4,C5,5.0,Outer Bypass

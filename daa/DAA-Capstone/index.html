@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Courier Planner — DAA Capstone Project</title>
+    <meta name="description" content="Mini-Courier Planner: Algorithmic logistics optimization using Divide-and-Conquer Sorting, 0/1 Knapsack Dynamic Programming, Dijkstra, and TSP.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><polygon points='12 2 2 7 12 12 22 7 12 2' fill='%233B82F6'/></svg>">
+</head>
+<body>
+    <!-- Clean, High-Contrast Solid Background -->
+    <div class="bg-solid-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Container -->
+    <div class="app-wrapper" id="app-wrapper">
+        <!-- Header -->
+        <header class="app-header" id="app-header">
+            <div class="header-container">
+                <div class="brand-block">
+                    <div class="brand-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                            <polyline points="2 17 12 22 22 17"/>
+                            <polyline points="2 12 12 17 22 12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-title-wrap">
+                            <h1 class="brand-title">Mini Courier Planner</h1>
+                            <span class="badge-phase badge-complete" id="header-phase-badge">Phases 1–5 Complete</span>
+                        </div>
+                        <p class="brand-subtitle">Design &amp; Analysis of Algorithms Capstone Project</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <!-- Viva Quick View Button -->
+                    <button class="btn btn-secondary" id="btn-open-viva" type="button" title="Open viva defense reference questions &amp; answers">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <span>Viva Reference (50 Q&amp;A)</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="dashboard-container tabbed-mode" id="dashboard-container">
+            <!-- Main Navigation (9 Sections) -->
+            <nav class="view-nav" aria-label="Main Application Navigation">
+                <button class="nav-tab active" data-target="sec-dashboard" type="button">Dashboard</button>
+                <button class="nav-tab" data-target="sec-parcels" type="button">Parcels</button>
+                <button class="nav-tab" data-target="sec-sorting" type="button">Sorting</button>
+                <button class="nav-tab" data-target="sec-knapsack" type="button">Knapsack Optimizer</button>
+                <button class="nav-tab" data-target="sec-delivery-graph" type="button">Delivery Graph</button>
+                <button class="nav-tab" data-target="sec-route-planner" type="button">Route Planner</button>
+                <button class="nav-tab" data-target="sec-courier-planner" type="button" style="border-color: rgba(16, 185, 129, 0.4);">
+                    <span>Courier Planner</span>
+                    <span class="nav-tag-planned" style="background: rgba(16, 185, 129, 0.2); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.4);">Pipeline</span>
+                </button>
+                <button class="nav-tab" data-target="sec-performance" type="button">Performance &amp; Benchmarks</button>
+                <button class="nav-tab" data-target="sec-documentation" type="button">Documentation</button>
+            </nav>
+
+            <!-- ============================================================
+                 SECTION 1: DASHBOARD
+                 ============================================================ -->
+            <section class="active-tab-section" id="sec-dashboard">
+                <!-- Problem Statement Card -->
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Overview</span>
+                            <h2>Mini Courier Planner</h2>
+                            <p class="section-desc">
+                                A decision-support system solving the last-mile courier delivery problem. The application prioritizes customer orders under tight SLA deadlines, optimizes discrete payload packing within vehicle payload weight constraints using 0/1 Knapsack Dynamic Programming, and prepares destination stops for spatial shortest-path routing and TSP tour sequencing.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 5 Assignment Phases & Status -->
+                    <div class="phase-track-steps">
+                        <div class="phase-step-item complete">
+                            <div class="psi-header">
+                                <span class="psi-title">Phase 1</span>
+                                <span class="badge-phase badge-complete">Complete</span>
+                            </div>
+                            <p class="psi-desc">Problem formulation, parcel data model, planar street network graph (V=6, E=10), Adjacency List.</p>
+                        </div>
+
+                        <div class="phase-step-item complete">
+                            <div class="psi-header">
+                                <span class="psi-title">Phase 2</span>
+                                <span class="badge-phase badge-complete">Complete</span>
+                            </div>
+                            <p class="psi-desc">Package prioritization (Merge Sort O(n log n)) &amp; payload optimization (0/1 Knapsack DP O(n·W)).</p>
+                        </div>
+
+                        <div class="phase-step-item complete">
+                            <div class="psi-header">
+                                <span class="psi-title">Phase 3</span>
+                                <span class="badge-phase badge-complete">Complete</span>
+                            </div>
+                            <p class="psi-desc">Dijkstra Min-Heap single-source shortest paths &amp; Nearest-Neighbor TSP closed-loop tour heuristic.</p>
+                        </div>
+
+                        <div class="phase-step-item complete">
+                            <div class="psi-header">
+                                <span class="psi-title">Phase 4</span>
+                                <span class="badge-phase badge-complete">Complete</span>
+                            </div>
+                            <p class="psi-desc">Integrated 7-stage courier pipeline &amp; empirical high-resolution execution time benchmarking.</p>
+                        </div>
+
+                        <div class="phase-step-item complete">
+                            <div class="psi-header">
+                                <span class="psi-title">Phase 5</span>
+                                <span class="badge-phase badge-complete">Complete</span>
+                            </div>
+                            <p class="psi-desc">Final audit, comprehensive verification test suites (79 JS / 73 Python tests passing 100%), and viva notes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Metrics (Real Data) -->
+                <div class="summary-cards-grid">
+                    <div class="summary-card">
+                        <div class="sc-header">
+                            <span class="sc-title">Total Parcels</span>
+                        </div>
+                        <div class="sc-value" id="stat-total-parcels">12</div>
+                        <div class="sc-subtext" id="stat-dataset-status">sample_parcels.csv (12 items)</div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="sc-header">
+                            <span class="sc-title">Priority Breakdown</span>
+                        </div>
+                        <div class="priority-distribution-strip">
+                            <span class="priority-pill tag-high" id="stat-high-priority">High: 0</span>
+                            <span class="priority-pill tag-med" id="stat-med-priority">Med: 0</span>
+                            <span class="priority-pill tag-low" id="stat-low-priority">Low: 0</span>
+                        </div>
+                        <div class="sc-subtext" style="margin-top: 0.35rem;">Candidate SLA distribution</div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="sc-header">
+                            <span class="sc-title">Active Sorting Mode</span>
+                        </div>
+                        <div style="font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700; color: var(--accent-blue); margin: 0.35rem 0;" id="stat-sorting-method">
+                            Priority Sorting
+                        </div>
+                        <div class="sc-subtext" id="stat-sorting-sub">High &gt; Med &gt; Low SLA</div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="sc-header">
+                            <span class="sc-title">Vehicle Capacity</span>
+                        </div>
+                        <div class="sc-value" id="stat-vehicle-capacity">15 kg</div>
+                        <div class="sc-subtext">Max payload constraint (W)</div>
+                    </div>
+
+                    <div class="summary-card accent-emerald">
+                        <div class="sc-header">
+                            <span class="sc-title">Selected Parcels</span>
+                        </div>
+                        <div class="sc-value" id="stat-selected-parcels">—</div>
+                        <div class="sc-subtext" id="stat-selected-parcels-sub">Awaiting knapsack run</div>
+                    </div>
+
+                    <div class="summary-card accent-emerald">
+                        <div class="sc-header">
+                            <span class="sc-title">Total Load</span>
+                        </div>
+                        <div class="sc-value" id="stat-total-load">0 kg</div>
+                        <div class="sc-subtext" id="stat-utilization-sub">Utilization: 0%</div>
+                    </div>
+
+                    <div class="summary-card accent-purple">
+                        <div class="sc-header">
+                            <span class="sc-title">Total Value</span>
+                        </div>
+                        <div class="sc-value" id="stat-total-value">₹0</div>
+                        <div class="sc-subtext">Maximized courier revenue</div>
+                    </div>
+
+                    <div class="summary-card accent-amber">
+                        <div class="sc-header">
+                            <span class="sc-title">Optimization Status</span>
+                        </div>
+                        <div class="sc-value" style="font-size: 1.25rem;" id="stat-opt-status">Ready</div>
+                        <div class="sc-subtext" id="stat-opt-status-sub">0/1 Knapsack ready</div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="sc-header">
+                            <span class="sc-title">Network Locations</span>
+                        </div>
+                        <div class="sc-value" id="stat-delivery-locations">6 Nodes</div>
+                        <div class="sc-subtext" id="stat-delivery-locations-sub">Depot + 5 Customer Zones</div>
+                    </div>
+
+                    <div class="summary-card accent-blue">
+                        <div class="sc-header">
+                            <span class="sc-title">Estimated Route Tour</span>
+                        </div>
+                        <div class="sc-value" style="font-size: 1.25rem;" id="stat-route-distance">—</div>
+                        <div class="sc-subtext" id="stat-route-distance-sub">Awaiting planner run</div>
+                    </div>
+
+                    <div class="summary-card accent-purple">
+                        <div class="sc-header">
+                            <span class="sc-title">Benchmark Suite</span>
+                        </div>
+                        <div class="sc-value" style="font-size: 1.15rem;" id="stat-benchmark-info">High-Res Profiler</div>
+                        <div class="sc-subtext" id="stat-benchmark-sub">29 empirical data points</div>
+                    </div>
+                </div>
+
+                <!-- Complete Algorithm Pipeline -->
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Architecture</span>
+                            <h3>Integrated 7-Stage Courier Pipeline</h3>
+                            <p class="section-desc">Sequential execution flow from raw parcel ingestion through closed-loop tour dispatch.</p>
+                        </div>
+                        <button class="btn btn-primary jump-tab-btn" data-target="sec-courier-planner" type="button">
+                            <span>Open Courier Planner →</span>
+                        </button>
+                    </div>
+
+                    <div class="pipeline-flow-wrapper">
+                        <div class="pipeline-track">
+                            <div class="pipeline-node active-step">
+                                <span class="node-number">Stage 1</span>
+                                <h4>Parcel Ingestion</h4>
+                                <p class="node-summary">Ingests orders, verifies weight > 0, value ≥ 0, 24-hr format, unique IDs.</p>
+                                <span class="badge-phase badge-complete">Verified</span>
+                            </div>
+
+                            <div class="flow-arrow">→</div>
+
+                            <div class="pipeline-node active-step">
+                                <span class="node-number">Stage 2</span>
+                                <h4>SLA Sorting</h4>
+                                <p class="node-summary">Merge Sort ranks packages by priority tier, deadline SLA, and value.</p>
+                                <span class="badge-phase badge-complete">O(n log n)</span>
+                            </div>
+
+                            <div class="flow-arrow">→</div>
+
+                            <div class="pipeline-node active-step">
+                                <span class="node-number">Stage 3</span>
+                                <h4>0/1 Knapsack</h4>
+                                <p class="node-summary">Dynamic Programming matrix maximizes payload revenue under capacity.</p>
+                                <span class="badge-phase badge-complete">O(n·W)</span>
+                            </div>
+
+                            <div class="flow-arrow">→</div>
+
+                            <div class="pipeline-node active-step">
+                                <span class="node-number">Stage 4</span>
+                                <h4>Stop Deduplication</h4>
+                                <p class="node-summary">Groups multi-parcels by customer destination into unique delivery stops.</p>
+                                <span class="badge-phase badge-complete">Verified</span>
+                            </div>
+
+                            <div class="flow-arrow">→</div>
+
+                            <div class="pipeline-node active-step">
+                                <span class="node-number">Stage 5</span>
+                                <h4>Dijkstra Min-Heap</h4>
+                                <p class="node-summary">Computes pairwise shortest road paths between depot and stops.</p>
+                                <span class="badge-phase badge-complete">O((V+E)log V)</span>
+                            </div>
+
+                            <div class="flow-arrow">→</div>
+
+                            <div class="pipeline-node active-step">
+                                <span class="node-number">Stage 6</span>
+                                <h4>Nearest-Neighbor TSP</h4>
+                                <p class="node-summary">Greedy approximation heuristic sequences stops into a closed tour.</p>
+                                <span class="badge-phase badge-complete">Approximation</span>
+                            </div>
+
+                            <div class="flow-arrow">→</div>
+
+                            <div class="pipeline-node active-step">
+                                <span class="node-number">Stage 7</span>
+                                <h4>Final Manifest</h4>
+                                <p class="node-summary">Dispatches final route manifest with stops, turn-by-turn road links, and ETA windows.</p>
+                                <span class="badge-phase badge-complete">Dispatched</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation to Implemented Modules -->
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Navigation</span>
+                            <h3>Implemented System Modules</h3>
+                            <p class="section-desc">Direct access to functional Phase 1 and Phase 2 algorithms and datasets.</p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem;">
+                        <button class="btn btn-secondary jump-tab-btn" data-target="sec-parcels" type="button" style="justify-content: flex-start; padding: 0.85rem;">
+                            <div>
+                                <strong style="display: block; color: var(--text-primary); font-size: 0.85rem;">Parcels Management</strong>
+                                <span style="font-size: 0.74rem; color: var(--text-muted);">Inspect dataset, candidate demand, and add orders</span>
+                            </div>
+                        </button>
+
+                        <button class="btn btn-secondary jump-tab-btn" data-target="sec-sorting" type="button" style="justify-content: flex-start; padding: 0.85rem;">
+                            <div>
+                                <strong style="display: block; color: var(--text-primary); font-size: 0.85rem;">Merge Sort Prioritizer</strong>
+                                <span style="font-size: 0.74rem; color: var(--text-muted);">Deterministic 4-tier tie-breaking comparison</span>
+                            </div>
+                        </button>
+
+                        <button class="btn btn-secondary jump-tab-btn" data-target="sec-knapsack" type="button" style="justify-content: flex-start; padding: 0.85rem;">
+                            <div>
+                                <strong style="display: block; color: var(--text-primary); font-size: 0.85rem;">0/1 Knapsack Optimizer</strong>
+                                <span style="font-size: 0.74rem; color: var(--text-muted);">2D DP matrix table &amp; backtracking path</span>
+                            </div>
+                        </button>
+
+                        <button class="btn btn-secondary jump-tab-btn" data-target="sec-delivery-graph" type="button" style="justify-content: flex-start; padding: 0.85rem;">
+                            <div>
+                                <strong style="display: block; color: var(--text-primary); font-size: 0.85rem;">Delivery Road Network</strong>
+                                <span style="font-size: 0.74rem; color: var(--text-muted);">Planar graph topology and adjacency list</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Algorithmic Complexity Table -->
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Complexity Analysis</span>
+                            <h3>Algorithmic Complexity Specifications</h3>
+                            <p class="section-desc">Theoretical complexity and implementation status across the multi-phase pipeline.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Paradigm</th>
+                                    <th>Time Complexity</th>
+                                    <th>Space Complexity</th>
+                                    <th>Role in Courier System</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Merge Sort</strong></td>
+                                    <td>Divide &amp; Conquer</td>
+                                    <td><code class="code-id">O(n log n)</code></td>
+                                    <td><code class="code-id">O(n)</code></td>
+                                    <td>Candidate parcel prioritization (SLA &amp; deadlines)</td>
+                                    <td><span class="badge-phase badge-complete">Implemented</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>0/1 Knapsack</strong></td>
+                                    <td>Dynamic Programming</td>
+                                    <td><code class="code-id">O(n · W)</code></td>
+                                    <td><code class="code-id">O(n · W)</code></td>
+                                    <td>Vehicle payload value maximization under weight W</td>
+                                    <td><span class="badge-phase badge-complete">Implemented</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dijkstra's Algorithm</strong></td>
+                                    <td>Greedy / Min-Heap</td>
+                                    <td><code class="code-id">O((V + E) log V)</code></td>
+                                    <td><code class="code-id">O(V + E)</code></td>
+                                    <td>Single-source shortest street road paths</td>
+                                    <td><span class="badge-phase badge-planned">Phase 3 Planned</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Nearest-Neighbor TSP</strong></td>
+                                    <td>Greedy Heuristic</td>
+                                    <td><code class="code-id">O(k²)</code></td>
+                                    <td><code class="code-id">O(k)</code></td>
+                                    <td>Closed-loop delivery route tour sequencing</td>
+                                    <td><span class="badge-phase badge-planned">Phase 3 Planned</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 2: PARCEL MANAGEMENT
+                 ============================================================ -->
+            <section id="sec-parcels">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Dataset Management</span>
+                            <h2>Candidate Courier Parcels</h2>
+                            <p class="section-desc">Manage candidate delivery orders, weights, values, SLA urgency, and destination zones.</p>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <button class="btn btn-secondary btn-sm" id="btn-toggle-add-form" type="button">+ Add Parcel</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-reset-parcels" type="button" title="Reload standard 12-parcel sample CSV dataset">Reset to Default CSV</button>
+                        </div>
+                    </div>
+
+                    <!-- Add Parcel Form -->
+                    <div id="add-parcel-container" style="display: none; margin-bottom: 1.25rem; background: var(--bg-card); border: 1px solid var(--accent-blue-border); border-radius: var(--radius-sm); padding: 1.15rem;">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 0.75rem; color: var(--text-primary);">Add New Candidate Parcel</h4>
+                        <div id="parcel-add-errors" class="validation-error-box" style="display: none;"></div>
+                        <form id="form-add-parcel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.65rem; align-items: end;">
+                            <div>
+                                <label style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Parcel ID</label>
+                                <input class="form-input" id="input-pid" type="text" placeholder="e.g. P013" required style="width: 100%;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Weight (kg)</label>
+                                <input class="form-input" id="input-pweight" type="number" min="0.1" step="any" placeholder="e.g. 4" required style="width: 100%;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Value (₹)</label>
+                                <input class="form-input" id="input-pvalue" type="number" min="0" step="any" placeholder="e.g. 700" required style="width: 100%;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Deadline (HH:MM)</label>
+                                <input class="form-input" id="input-pdeadline" type="text" placeholder="e.g. 11:30" required style="width: 100%;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Priority SLA</label>
+                                <select class="form-select" id="select-ppriority" style="width: 100%;">
+                                    <option value="High">High</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Destination</label>
+                                <select class="form-select" id="select-pdest" style="width: 100%;">
+                                    <option value="C1">C1 (North)</option>
+                                    <option value="C2">C2 (Central)</option>
+                                    <option value="C3">C3 (East)</option>
+                                    <option value="C4">C4 (South)</option>
+                                    <option value="C5">C5 (Outer)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <button class="btn btn-primary" type="submit" style="width: 100%; justify-content: center;">Save</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Candidate Demand vs Capacity Budget Bar -->
+                    <div class="capacity-budget-box" style="margin-bottom: 1.25rem;">
+                        <div class="budget-header">
+                            <span>Candidate Parcel Demand vs. Vehicle Capacity Limit</span>
+                            <span id="parcels-budget-ratio">Total Candidates: <strong>49 kg</strong> / Vehicle Capacity: <strong>15 kg</strong></span>
+                        </div>
+                        <div class="budget-bar-track">
+                            <div class="budget-bar-fill" id="parcels-budget-fill" style="width: 30.6%;"></div>
+                            <div class="budget-bar-overflow" id="parcels-budget-overflow" style="width: 69.4%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Parcels Table -->
+                    <div class="table-responsive">
+                        <table class="data-table" id="parcels-table">
+                            <thead>
+                                <tr>
+                                    <th>Parcel ID</th>
+                                    <th style="text-align: right;">Weight (kg)</th>
+                                    <th style="text-align: right;">Value (₹)</th>
+                                    <th>Deadline</th>
+                                    <th>Priority</th>
+                                    <th>Destination</th>
+                                    <th>Selected in Knapsack</th>
+                                    <th>Dispatch Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="parcels-tbody">
+                                <!-- Populated dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Edit Parcel Modal Dialog -->
+            <div class="modal-backdrop" id="modal-edit-parcel-backdrop">
+                <div class="modal-card" style="max-width: 500px;">
+                    <div class="modal-header">
+                        <div>
+                            <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary);">Edit Parcel</h3>
+                            <p style="font-size: 0.76rem; color: var(--text-muted);" id="edit-modal-subtitle">Modify candidate parcel attributes</p>
+                        </div>
+                        <button class="modal-close-btn" id="btn-close-edit-modal" type="button" title="Close modal">✕</button>
+                    </div>
+                    <div id="parcel-edit-errors" class="validation-error-box" style="display: none;"></div>
+                    <form id="form-edit-parcel" style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <div>
+                            <label style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Parcel ID (Unique Key)</label>
+                            <input class="form-input" id="edit-input-pid" type="text" readonly disabled style="width: 100%; opacity: 0.75; cursor: not-allowed; background: #080D1A;">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                            <div>
+                                <label style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Weight (kg)</label>
+                                <input class="form-input" id="edit-input-pweight" type="number" min="0.1" step="any" required style="width: 100%;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Value (₹)</label>
+                                <input class="form-input" id="edit-input-pvalue" type="number" min="0" step="any" required style="width: 100%;">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                            <div>
+                                <label style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Deadline (HH:MM)</label>
+                                <input class="form-input" id="edit-input-pdeadline" type="text" placeholder="10:30" required style="width: 100%;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Priority SLA</label>
+                                <select class="form-select" id="edit-select-ppriority" style="width: 100%;">
+                                    <option value="High">High</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Delivery Destination</label>
+                            <select class="form-select" id="edit-select-pdest" style="width: 100%;">
+                                <option value="C1">C1 (North)</option>
+                                <option value="C2">C2 (Central)</option>
+                                <option value="C3">C3 (East)</option>
+                                <option value="C4">C4 (South)</option>
+                                <option value="C5">C5 (Outer)</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem;">
+                            <button class="btn btn-secondary" id="btn-cancel-edit" type="button">Cancel</button>
+                            <button class="btn btn-primary" type="submit">Update Parcel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 SECTION 3: SORTING & PRIORITIZATION
+                 ============================================================ -->
+            <section id="sec-sorting">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Divide &amp; Conquer</span>
+                            <h2>Package Prioritization: Merge Sort</h2>
+                            <p class="section-desc">Executes deterministic Merge Sort with multi-tier tie-breaking across parcel attributes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sorting Controls -->
+                    <div class="sorting-controls-bar">
+                        <div class="sorting-select-group">
+                            <label for="sort-criteria-select">Sorting Mode:</label>
+                            <select class="form-select" id="sort-criteria-select">
+                                <option value="courier_priority" selected>Priority → Deadline → Value (Courier Standard)</option>
+                                <option value="deadline">Deadline First (Urgency SLA Mode)</option>
+                                <option value="value">Value First (Revenue Maximization)</option>
+                                <option value="weight">Weight First (Lightest First)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="btn-run-sorting" type="button">Sort Parcels</button>
+                    </div>
+
+                    <!-- Sorting Activity Process Panel -->
+                    <div class="sorting-activity-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                            <h4 style="font-size: 0.88rem; color: var(--text-primary); font-weight: 700;">Sorting Execution &amp; Transition Trace</h4>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <span class="badge-phase badge-active" id="sort-comparisons-badge">0 Comparisons</span>
+                                <span class="badge-phase badge-complete">Merge Sort: O(n log n) Stable</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-flow-row">
+                            <div class="activity-flow-item">
+                                <span class="af-label">Original Order:</span>
+                                <div class="af-tags" id="sort-original-order-chips"></div>
+                            </div>
+                            <div class="activity-flow-item">
+                                <span class="af-label">Applied Criteria:</span>
+                                <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent-blue); background: var(--bg-card); padding: 0.35rem 0.65rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);" id="sort-criteria-description">
+                                    Priority (High &gt; Med &gt; Low) → Deadline (Earlier First) → Value (Higher First) → ID
+                                </div>
+                            </div>
+                            <div class="activity-flow-item">
+                                <span class="af-label">Sorted Order:</span>
+                                <div class="af-tags" id="sort-sorted-order-chips"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 0.85rem; padding: 0.65rem; background: var(--bg-surface-solid); border-radius: var(--radius-sm); font-size: 0.76rem; color: var(--text-secondary); border: 1px solid var(--border-subtle);" id="sort-explanation-text">
+                            Deterministic tie-breaking: When priorities are identical, earlier deadline wins; if deadlines match, higher value wins.
+                        </div>
+                    </div>
+
+                    <!-- Before vs After Sorting Side-by-Side Comparison -->
+                    <div class="comparison-grid">
+                        <div class="comparison-card">
+                            <div class="comparison-card-header">
+                                <span class="comparison-card-title">Before Sorting (Input State)</span>
+                                <span class="badge-phase badge-planned" id="badge-before-count">12 Parcels</span>
+                            </div>
+                            <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
+                                <table class="data-table" style="font-size: 0.78rem;">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>ID</th>
+                                            <th>Priority</th>
+                                            <th>Deadline</th>
+                                            <th>Value</th>
+                                            <th>Weight</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-before-sorting"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="comparison-card" style="border-color: var(--accent-blue-border);">
+                            <div class="comparison-card-header">
+                                <span class="comparison-card-title" style="color: var(--accent-blue);">After Sorting (Prioritized Order)</span>
+                                <span class="badge-phase badge-complete" id="badge-after-count">Ranked by Priority</span>
+                            </div>
+                            <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
+                                <table class="data-table" style="font-size: 0.78rem;">
+                                    <thead>
+                                        <tr>
+                                            <th>Rank</th>
+                                            <th>ID</th>
+                                            <th>Priority</th>
+                                            <th>Deadline</th>
+                                            <th>Value</th>
+                                            <th>Weight</th>
+                                            <th>Shift</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-after-sorting"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 4: KNAPSACK OPTIMIZER
+                 ============================================================ -->
+            <section id="sec-knapsack">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Dynamic Programming</span>
+                            <h2>0/1 Knapsack Vehicle Payload Optimizer</h2>
+                            <p class="section-desc">Discrete mathematical optimization solving subproblems DP[i][w] = max(DP[i-1][w], vi + DP[i-1][w - wi]).</p>
+                        </div>
+                    </div>
+
+                    <!-- Knapsack Parameter Controls -->
+                    <div class="knapsack-top-bar">
+                        <div class="capacity-slider-group">
+                            <label for="input-vehicle-capacity" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Vehicle Payload Capacity (W):</label>
+                            <input class="form-input" id="input-vehicle-capacity" type="number" min="0" max="100" step="any" value="15" style="width: 85px; font-weight: 700; text-align: center;">
+                            <span class="capacity-val-badge" id="badge-capacity-val">15 kg</span>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                            <span class="badge-phase badge-planned" id="badge-knapsack-available-parcels">12 Candidate Parcels</span>
+                            <button class="btn btn-primary" id="btn-run-knapsack" type="button">Run 0/1 Knapsack</button>
+                        </div>
+                    </div>
+
+                    <!-- DAA Capstone Algorithmic Formulation & Viva Guide -->
+                    <div class="glass-panel" style="margin-bottom: 1.25rem;">
+                        <div class="panel-header" style="margin-bottom: 0.5rem;">
+                            <div class="panel-title-group">
+                                <span class="section-tag">Algorithm Formulation</span>
+                                <h3 style="font-size: 1.02rem; font-weight: 700; color: var(--text-primary);">0/1 Knapsack Dynamic Programming &amp; Viva Reference</h3>
+                                <p class="section-desc">Mathematical specification of optimal substructure, recurrence relations, and complexity.</p>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; font-size: 0.8rem;">
+                            <div style="background: var(--bg-card); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                                <div style="color: var(--accent-blue); font-weight: 700; margin-bottom: 0.25rem; font-size: 0.76rem; text-transform: uppercase;">1. Problem Formulation</div>
+                                <p style="color: var(--text-secondary); line-height: 1.45; font-size: 0.77rem;">
+                                    Select parcel subset $S \subseteq \{1 \dots n\}$ to maximize total value $\sum_{i \in S} v_i$ subject to vehicle capacity constraint $\sum_{i \in S} w_i \le W$, with atomic items ($x_i \in \{0, 1\}$).
+                                </p>
+                            </div>
+                            <div style="background: var(--bg-card); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                                <div style="color: var(--accent-emerald); font-weight: 700; margin-bottom: 0.25rem; font-size: 0.76rem; text-transform: uppercase;">2. Subproblem State Definition</div>
+                                <p style="color: var(--text-secondary); line-height: 1.45; font-size: 0.77rem;">
+                                    <code>DP[i][w]</code> = maximum value achievable using a subset of first <code>i</code> parcels with capacity <code>w</code> (for $0 \le i \le n$, $0 \le w \le W$). Base: $DP[0][w] = 0$, $DP[i][0] = 0$.
+                                </p>
+                            </div>
+                            <div style="background: var(--bg-card); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                                <div style="color: var(--accent-purple); font-weight: 700; margin-bottom: 0.25rem; font-size: 0.76rem; text-transform: uppercase;">3. State Transition Recurrence</div>
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #CBD5E1; background: #0A0F1D; padding: 0.4rem; border-radius: 4px; border: 1px solid rgba(148, 163, 184, 0.2); line-height: 1.4;">
+                                    If $w_i &gt; w$: DP[i][w] = DP[i-1][w]<br>
+                                    Else: DP[i][w] = max(DP[i-1][w], v[i] + DP[i-1][w - w[i]])
+                                </div>
+                            </div>
+                            <div style="background: var(--bg-card); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                                <div style="color: var(--accent-amber); font-weight: 700; margin-bottom: 0.25rem; font-size: 0.76rem; text-transform: uppercase;">4. Complexity &amp; Pseudo-Polynomial Nature</div>
+                                <p style="color: var(--text-secondary); line-height: 1.45; font-size: 0.77rem;">
+                                    <strong>Time:</strong> $\Theta(n \cdot W)$ transitions. <strong>Space:</strong> $\Theta(n \cdot W)$ matrix cells.<br>
+                                    <em style="color: var(--text-muted);">Pseudo-polynomial:</em> Runtime depends linearly on numeric capacity $W$, not input bits ($\log W$).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Capacity Utilization Gauge -->
+                    <div class="capacity-visualizer-card">
+                        <div class="cv-header">
+                            <span style="font-weight: 600; color: var(--text-primary);">Vehicle Capacity Utilization Gauge</span>
+                            <span id="cv-header-ratio" style="font-family: var(--font-mono); color: var(--accent-blue);">0 kg / 15 kg (0.0%)</span>
+                        </div>
+                        <div class="cv-bar-track">
+                            <div class="cv-bar-loaded" id="cv-bar-loaded" style="width: 0%;">
+                                <span id="cv-bar-loaded-text">0 kg</span>
+                            </div>
+                            <div class="cv-bar-empty" id="cv-bar-empty"></div>
+                        </div>
+                        <div class="cv-metrics">
+                            <span>Payload Loaded: <strong id="cv-loaded-metric" style="color: var(--accent-emerald);">0 kg</strong></span>
+                            <span>Remaining Capacity: <strong id="cv-remaining-metric" style="color: var(--accent-blue);">15 kg</strong></span>
+                            <span>Vehicle Payload Limit: <strong id="cv-limit-metric">15 kg</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Optimized Packing Plan Result Card -->
+                    <div class="packing-plan-card" id="packing-plan-card">
+                        <div class="ppc-header">
+                            <div class="ppc-title-group">
+                                <h3>Optimized Packing Plan</h3>
+                                <p style="font-size: 0.76rem; color: var(--text-muted);">Calculated via 2D Dynamic Programming with Backward Path Reconstruction</p>
+                            </div>
+                            <div class="ppc-badge-optimal" id="ppc-status-badge">
+                                <span id="ppc-status-text">Optimal 0/1 Knapsack Solution</span>
+                            </div>
+                        </div>
+
+                        <div class="ppc-grid">
+                            <div class="ppc-item">
+                                <div class="ppc-item-label">Vehicle Capacity</div>
+                                <div class="ppc-item-val" id="ppc-cap-val">15 kg</div>
+                            </div>
+                            <div class="ppc-item">
+                                <div class="ppc-item-label">Total Loaded Weight</div>
+                                <div class="ppc-item-val" style="color: var(--accent-emerald);" id="ppc-weight-val">—</div>
+                            </div>
+                            <div class="ppc-item">
+                                <div class="ppc-item-label">Total Trip Value</div>
+                                <div class="ppc-item-val" style="color: var(--accent-amber);" id="ppc-total-val">₹0</div>
+                            </div>
+                            <div class="ppc-item">
+                                <div class="ppc-item-label">Remaining Capacity</div>
+                                <div class="ppc-item-val" style="color: var(--accent-blue);" id="ppc-remain-val">—</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="ppc-item-label">Selected Parcels Loaded for Delivery:</div>
+                            <div class="ppc-selected-list" id="ppc-selected-parcels-list">
+                                <span style="font-size: 0.78rem; color: var(--text-muted);">Run optimization to view loaded packages.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selected and Unselected Parcels Side-by-Side Tables -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.15rem; margin-bottom: 1.5rem;">
+                        <!-- Selected Parcels Table -->
+                        <div class="glass-panel" style="margin-bottom: 0;">
+                            <div class="panel-header" style="margin-bottom: 0.65rem;">
+                                <div class="panel-title-group">
+                                    <span class="section-tag" style="color: var(--accent-emerald); border-color: var(--accent-emerald-border);">Optimal Manifest</span>
+                                    <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary);">Selected Parcels (Packed)</h4>
+                                </div>
+                                <span class="badge-phase badge-complete" id="badge-selected-count">0 Parcels</span>
+                            </div>
+                            <div class="table-responsive" style="max-height: 280px; overflow-y: auto;">
+                                <table class="data-table" style="font-size: 0.76rem;" id="table-knapsack-selected">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th style="text-align: right;">Weight</th>
+                                            <th style="text-align: right;">Value</th>
+                                            <th>Priority</th>
+                                            <th>Deadline</th>
+                                            <th>Destination</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-knapsack-selected"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Unselected Parcels Table -->
+                        <div class="glass-panel" style="margin-bottom: 0;">
+                            <div class="panel-header" style="margin-bottom: 0.65rem;">
+                                <div class="panel-title-group">
+                                    <span class="section-tag" style="color: var(--text-muted);">Excluded Subset</span>
+                                    <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary);">Unselected Candidate Parcels</h4>
+                                </div>
+                                <span class="badge-phase badge-planned" id="badge-unselected-count">0 Parcels</span>
+                            </div>
+                            <div class="table-responsive" style="max-height: 280px; overflow-y: auto;">
+                                <table class="data-table" style="font-size: 0.76rem;" id="table-knapsack-unselected">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th style="text-align: right;">Weight</th>
+                                            <th style="text-align: right;">Value</th>
+                                            <th>Priority</th>
+                                            <th>Deadline</th>
+                                            <th>Destination</th>
+                                            <th>Exclusion Rationale</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-knapsack-unselected"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2D Knapsack DP Matrix Table -->
+                    <div class="dp-table-container">
+                        <div class="dp-table-header">
+                            <div>
+                                <h4 style="font-size: 0.95rem; color: var(--text-primary); font-weight: 700;">2D Dynamic Programming Table Matrix</h4>
+                                <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 0.15rem;">
+                                    Recurrence state: <code>DP[i][w]</code> = maximum value achieved using a subset of first <code>i</code> parcels with capacity <code>w</code>.
+                                </p>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                                <span class="badge-phase badge-active" id="dp-table-scale-badge">Weight Unit: 1 kg</span>
+                                <div style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--accent-emerald); background: var(--accent-emerald-subtle); padding: 0.3rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--accent-emerald-border);" id="dp-optimal-val-display">
+                                    Optimal Value: ₹0
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dp-scrollable-wrapper" id="dp-table-wrapper">
+                            <table class="dp-matrix-table" id="dp-matrix-table">
+                                <!-- Populated dynamically by app.js -->
+                            </table>
+                        </div>
+
+                        <div class="dp-legend">
+                            <div class="legend-item">
+                                <div class="legend-box box-optimal"></div>
+                                <span>Optimal Cell DP[n][W]</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-box box-path"></div>
+                                <span>Backtracking Path Coordinate</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-box box-standard"></div>
+                                <span>Subproblem State Value (₹)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mathematical Justification Panel -->
+                    <div class="decisions-panel">
+                        <div class="panel-header" style="margin-bottom: 0.5rem;">
+                            <div class="panel-title-group">
+                                <span class="section-tag">Mathematical Justification</span>
+                                <h4 style="font-size: 0.95rem; color: var(--text-primary); font-weight: 700;">Why Each Parcel Was Selected (or Excluded)</h4>
+                                <p class="section-desc">
+                                    The DP algorithm considers each parcel as either included or excluded and memoizes the best value for every capacity.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="decisions-grid" id="parcel-decisions-grid">
+                            <!-- Populated dynamically based on exact DP backtrack states -->
+                        </div>
+                    </div>
+                            <!-- Populated dynamically based on exact DP backtrack states -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 5: DELIVERY GRAPH
+                 ============================================================ -->
+            <section id="sec-delivery-graph">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Graph Algorithms</span>
+                            <h2>Delivery Road Network &amp; Dijkstra Shortest Paths</h2>
+                            <p class="section-desc">Weighted undirected planar street network G = (V, E, W) with Min-Heap shortest path relaxation.</p>
+                        </div>
+                        <span class="badge-phase badge-complete" id="badge-graph-status">Phase 3 Implemented</span>
+                    </div>
+
+                    <!-- Interactive Dijkstra Controls Bar -->
+                    <div class="sorting-controls-bar" style="margin-bottom: 1.25rem;">
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <div class="sorting-select-group">
+                                <label for="select-dijkstra-source" style="font-weight: 700; color: var(--text-primary);">Origin Hub (Source):</label>
+                                <select id="select-dijkstra-source" class="form-select" style="min-width: 140px; padding: 0.35rem 0.6rem; font-size: 0.8rem;">
+                                    <option value="Depot" selected>Depot (Origin Hub)</option>
+                                    <option value="C1">C1 (North Corridor)</option>
+                                    <option value="C2">C2 (Central Avenue)</option>
+                                    <option value="C3">C3 (East Industrial)</option>
+                                    <option value="C4">C4 (South Residential)</option>
+                                    <option value="C5">C5 (Outer Bypass)</option>
+                                </select>
+                            </div>
+
+                            <div class="sorting-select-group">
+                                <label for="select-dijkstra-target" style="font-weight: 700; color: var(--text-primary);">Destination Stop:</label>
+                                <select id="select-dijkstra-target" class="form-select" style="min-width: 160px; padding: 0.35rem 0.6rem; font-size: 0.8rem;">
+                                    <option value="ALL" selected>All Reachable Nodes</option>
+                                    <option value="C1">C1 (North Corridor)</option>
+                                    <option value="C2">C2 (Central Avenue)</option>
+                                    <option value="C3">C3 (East Industrial)</option>
+                                    <option value="C4">C4 (South Residential)</option>
+                                    <option value="C5">C5 (Outer Bypass)</option>
+                                    <option value="Depot">Depot</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                            <button class="btn btn-primary" id="btn-run-dijkstra" type="button" style="padding: 0.45rem 1rem; font-size: 0.82rem;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>Run Dijkstra</span>
+                            </button>
+                            <button class="btn btn-secondary" id="btn-clear-dijkstra" type="button" style="padding: 0.45rem 0.85rem; font-size: 0.82rem;">Reset Path</button>
+                        </div>
+                    </div>
+
+                    <div class="graph-preview-box">
+                        <!-- SVG Road Network -->
+                        <div class="network-canvas-container">
+                            <div class="network-canvas-header">
+                                <span class="canvas-title">Planar Street Topology (V=6, E=10)</span>
+                                <span class="canvas-hint" id="network-canvas-hint">Click nodes or select below to highlight routes</span>
+                            </div>
+                            <svg class="network-svg" id="network-svg" viewBox="0 0 460 220" preserveAspectRatio="xMidYMid meet">
+                                <g class="network-edges" id="network-edges-group">
+                                    <line id="edge-Depot-C1" data-edge="Depot-C1" x1="230" y1="40" x2="80" y2="90" class="net-edge"/>
+                                    <line id="edge-Depot-C2" data-edge="Depot-C2" x1="230" y1="40" x2="230" y2="110" class="net-edge"/>
+                                    <line id="edge-Depot-C5" data-edge="Depot-C5" x1="230" y1="40" x2="380" y2="70" class="net-edge"/>
+                                    <line id="edge-C1-C2" data-edge="C1-C2" x1="80" y1="90" x2="230" y2="110" class="net-edge"/>
+                                    <line id="edge-C1-C4" data-edge="C1-C4" x1="80" y1="90" x2="110" y2="180" class="net-edge"/>
+                                    <line id="edge-C2-C3" data-edge="C2-C3" x1="230" y1="110" x2="350" y2="150" class="net-edge"/>
+                                    <line id="edge-C2-C4" data-edge="C2-C4" x1="230" y1="110" x2="110" y2="180" class="net-edge"/>
+                                    <line id="edge-C3-C4" data-edge="C3-C4" x1="350" y1="150" x2="110" y2="180" class="net-edge"/>
+                                    <line id="edge-C3-C5" data-edge="C3-C5" x1="350" y1="150" x2="380" y2="70" class="net-edge"/>
+                                    <line id="edge-C4-C5" data-edge="C4-C5" x1="110" y1="180" x2="380" y2="70" class="net-edge"/>
+                                </g>
+                                <g class="edge-labels">
+                                    <text x="145" y="60" class="edge-text">4.0 km</text>
+                                    <text x="238" y="75" class="edge-text">2.0 km</text>
+                                    <text x="310" y="50" class="edge-text">6.0 km</text>
+                                    <text x="145" y="105" class="edge-text">2.0 km</text>
+                                    <text x="85" y="140" class="edge-text">2.0 km</text>
+                                    <text x="300" y="125" class="edge-text">3.0 km</text>
+                                    <text x="175" y="150" class="edge-text">4.0 km</text>
+                                    <text x="230" y="170" class="edge-text">4.0 km</text>
+                                    <text x="375" y="115" class="edge-text">3.0 km</text>
+                                    <text x="245" y="195" class="edge-text">5.0 km</text>
+                                </g>
+                                <g class="network-nodes">
+                                    <g class="graph-node-group" data-node="Depot" id="node-group-Depot">
+                                        <circle cx="230" cy="40" r="14" class="node-depot"/>
+                                        <text x="230" y="44" class="node-txt">D</text>
+                                        <text x="230" y="22" class="node-sublabel">DEPOT</text>
+                                    </g>
+                                    <g class="graph-node-group" data-node="C1" id="node-group-C1">
+                                        <circle cx="80" cy="90" r="12" class="node-client"/>
+                                        <text x="80" y="94" class="node-txt">C1</text>
+                                    </g>
+                                    <g class="graph-node-group" data-node="C2" id="node-group-C2">
+                                        <circle cx="230" cy="110" r="12" class="node-client"/>
+                                        <text x="230" y="114" class="node-txt">C2</text>
+                                    </g>
+                                    <g class="graph-node-group" data-node="C3" id="node-group-C3">
+                                        <circle cx="350" cy="150" r="12" class="node-client"/>
+                                        <text x="350" y="154" class="node-txt">C3</text>
+                                    </g>
+                                    <g class="graph-node-group" data-node="C4" id="node-group-C4">
+                                        <circle cx="110" cy="180" r="12" class="node-client"/>
+                                        <text x="110" y="184" class="node-txt">C4</text>
+                                    </g>
+                                    <g class="graph-node-group" data-node="C5" id="node-group-C5">
+                                        <circle cx="380" cy="70" r="12" class="node-client"/>
+                                        <text x="380" y="74" class="node-txt">C5</text>
+                                    </g>
+                                </g>
+                            </svg>
+                            <div class="network-hover-info" id="network-node-info">Hover over nodes (Depot, C1–C5) to inspect street connections.</div>
+                        </div>
+
+                        <!-- Dijkstra Single-Path Result Card -->
+                        <div class="graph-visual-card">
+                            <div class="graph-header">
+                                <span class="badge-phase badge-complete" id="dijkstra-result-badge">Dijkstra Shortest Path</span>
+                                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-emerald);" id="dijkstra-dist-display">Distance: 0.0 km</span>
+                            </div>
+
+                            <div style="margin-bottom: 0.75rem;">
+                                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.25rem;">Reconstructed Path Sequence:</div>
+                                <div id="dijkstra-path-chips" style="display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem;">
+                                    <span class="parcel-chip chip-winner">Depot</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 0.75rem;">
+                                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.25rem;">Road Traversal Legs:</div>
+                                <div id="dijkstra-legs-list" style="font-size: 0.74rem; color: var(--text-secondary); line-height: 1.5; max-height: 120px; overflow-y: auto;">
+                                    Select an origin and destination above, then click Run Dijkstra.
+                                </div>
+                            </div>
+
+                            <!-- Adjacency List Preview Snippet -->
+                            <div style="margin-top: auto;">
+                                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.25rem;">Adjacency List Formulation:</div>
+                                <pre class="code-snippet" style="max-height: 100px; margin: 0;"><code>graph = {
+  "Depot": [("C2", 2.0), ("C1", 4.0), ("C5", 6.0)],
+  "C1":    [("C2", 2.0), ("C4", 2.0), ("Depot", 4.0)],
+  "C2":    [("Depot", 2.0), ("C1", 2.0), ("C3", 3.0), ("C4", 4.0)],
+  "C3":    [("C2", 3.0), ("C5", 3.0), ("C4", 4.0)],
+  "C4":    [("C1", 2.0), ("C2", 4.0), ("C3", 4.0), ("C5", 5.0)],
+  "C5":    [("C3", 3.0), ("C4", 5.0), ("Depot", 6.0)]
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reachable Nodes Distance Table -->
+                    <div style="margin-top: 1.25rem;">
+                        <div class="panel-header" style="margin-bottom: 0.5rem;">
+                            <div class="panel-title-group">
+                                <span class="section-tag">Shortest Path Tree</span>
+                                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary);">Distances to All Reachable Network Locations from Selected Origin</h4>
+                            </div>
+                            <span class="badge-phase badge-complete" id="dijkstra-table-badge">6 Nodes Evaluated</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" style="font-size: 0.78rem;" id="table-dijkstra-all">
+                                <thead>
+                                    <tr>
+                                        <th>Destination Node</th>
+                                        <th>Location Description</th>
+                                        <th style="text-align: right;">Shortest Distance</th>
+                                        <th>Reconstructed Optimal Path</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-dijkstra-all">
+                                    <!-- Populated dynamically by app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Algorithm Viva Reference Guide -->
+                    <div style="margin-top: 1.25rem; padding: 1rem 1.15rem; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+                        <h4 style="font-size: 0.88rem; color: var(--text-primary); margin-bottom: 0.35rem; font-weight: 700;">Dijkstra Algorithm Formulation &amp; Viva Reference Guide</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; margin-top: 0.65rem; font-size: 0.76rem;">
+                            <div class="dc-math">
+                                <strong>Paradigm:</strong> Greedy Relaxation
+                            </div>
+                            <div class="dc-math">
+                                <strong>Data Structure:</strong> Min-Heap Priority Queue
+                            </div>
+                            <div class="dc-math">
+                                <strong>Time Complexity:</strong> <code>O((V + E) log V)</code>
+                            </div>
+                            <div class="dc-math">
+                                <strong>Constraint:</strong> Edge weights $w \ge 0$ (no negative edges)
+                            </div>
+                        </div>
+                        <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 0.65rem; line-height: 1.45;">
+                            Dijkstra's algorithm maintains a set of visited vertices whose shortest distance from the source is finalized. At each step, the unvisited vertex with the minimum tentative distance is extracted from the binary min-heap and its outgoing edges are relaxed: <code>if dist[u] + weight(u,v) &lt; dist[v], then dist[v] = dist[u] + weight(u,v)</code>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 6: ROUTE PLANNER & TSP
+                 ============================================================ -->
+            <section id="sec-route-planner">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Tour Optimization</span>
+                            <h2>Route Planner &amp; Nearest-Neighbor Delivery Tour</h2>
+                            <p class="section-desc">Closed-loop dispatch tour sequencing connecting Depot and required customer delivery stops.</p>
+                        </div>
+                        <span class="badge-phase badge-complete">Phase 3 Implemented</span>
+                    </div>
+
+                    <!-- Route Configuration Card -->
+                    <div class="glass-panel" style="background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 1.15rem; margin-bottom: 1.25rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem;">
+                            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                                <label for="select-tsp-depot" style="font-weight: 700; font-size: 0.82rem; color: var(--text-primary);">Starting Depot:</label>
+                                <select id="select-tsp-depot" class="form-select" style="min-width: 140px; padding: 0.35rem 0.6rem; font-size: 0.8rem;">
+                                    <option value="Depot" selected>Depot (Central Hub)</option>
+                                </select>
+                            </div>
+
+                            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                                <button class="btn btn-secondary btn-sm" id="btn-sync-tsp-parcels" type="button" title="Import destinations of parcels selected in Knapsack optimizer">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                    <span>Sync from Knapsack Parcels</span>
+                                </button>
+                                <button class="btn btn-secondary btn-sm" id="btn-select-all-tsp" type="button">Select All</button>
+                                <button class="btn btn-secondary btn-sm" id="btn-clear-tsp" type="button">Clear</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.45rem;">
+                                Select Customer Delivery Stops to Visit:
+                            </div>
+                            <div class="stops-selection-grid" id="tsp-stops-selection-container">
+                                <label class="stop-chip-label checked">
+                                    <input type="checkbox" value="C1" class="tsp-stop-checkbox" checked>
+                                    <span><strong>C1</strong> (North Corridor)</span>
+                                </label>
+                                <label class="stop-chip-label checked">
+                                    <input type="checkbox" value="C2" class="tsp-stop-checkbox" checked>
+                                    <span><strong>C2</strong> (Central Avenue)</span>
+                                </label>
+                                <label class="stop-chip-label checked">
+                                    <input type="checkbox" value="C3" class="tsp-stop-checkbox" checked>
+                                    <span><strong>C3</strong> (East Industrial)</span>
+                                </label>
+                                <label class="stop-chip-label">
+                                    <input type="checkbox" value="C4" class="tsp-stop-checkbox">
+                                    <span><strong>C4</strong> (South Residential)</span>
+                                </label>
+                                <label class="stop-chip-label">
+                                    <input type="checkbox" value="C5" class="tsp-stop-checkbox">
+                                    <span><strong>C5</strong> (Outer Bypass)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                            <div style="font-size: 0.76rem; color: var(--text-muted);" id="tsp-selection-status">
+                                3 customer stops selected for tour optimization.
+                            </div>
+                            <button class="btn btn-primary" id="btn-run-tsp" type="button" style="padding: 0.5rem 1.25rem; font-weight: 700;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>Generate Delivery Route</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TSP Route Results Card -->
+                    <div class="glass-panel" style="background: var(--bg-card); border: 1px solid var(--border-card); padding: 1.25rem; margin-bottom: 1.25rem;">
+                        <div class="ppc-header" style="margin-bottom: 1rem;">
+                            <div class="ppc-title-group">
+                                <span class="section-tag" style="color: var(--accent-amber); border-color: var(--accent-amber-border);">Optimized Circuit</span>
+                                <h3>Planned Vehicle Delivery Route</h3>
+                            </div>
+                            <span class="badge-phase badge-active" id="tsp-circuit-badge">Nearest-Neighbor Approximation</span>
+                        </div>
+
+                        <!-- Route Metrics Grid -->
+                        <div class="ppc-grid" style="margin-bottom: 1.15rem;">
+                            <div class="ppc-item">
+                                <div class="ppc-item-label">Total Tour Distance</div>
+                                <div class="ppc-item-val" style="color: var(--accent-amber);" id="tsp-metric-distance">0.0 km</div>
+                            </div>
+                            <div class="ppc-item">
+                                <div class="ppc-item-label">Customer Stops</div>
+                                <div class="ppc-item-val" id="tsp-metric-stops">0 Stops</div>
+                            </div>
+                            <div class="ppc-item">
+                                <div class="ppc-item-label">Circuit Structure</div>
+                                <div class="ppc-item-val" style="font-size: 0.95rem;" id="tsp-metric-circuit">Closed Loop</div>
+                            </div>
+                            <div class="ppc-item">
+                                <div class="ppc-item-label">Algorithm</div>
+                                <div class="ppc-item-val" style="font-size: 0.85rem; color: var(--accent-blue);" id="tsp-metric-algo">NN Heuristic</div>
+                            </div>
+                        </div>
+
+                        <!-- Ordered Delivery Sequence -->
+                        <div style="margin-bottom: 1.25rem; background: rgba(11, 15, 25, 0.75); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.85rem 1rem;">
+                            <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.45rem; font-weight: 700;">
+                                Complete Ordered Dispatch Sequence (Origin $\to$ Stops $\to$ Return):
+                            </div>
+                            <div id="tsp-tour-chips" style="display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; font-family: var(--font-mono);">
+                                <span class="parcel-chip chip-winner">Depot</span>
+                                <span class="af-arrow">→</span>
+                                <span class="parcel-chip">C2</span>
+                                <span class="af-arrow">→</span>
+                                <span class="parcel-chip">C1</span>
+                                <span class="af-arrow">→</span>
+                                <span class="parcel-chip">C3</span>
+                                <span class="af-arrow">→</span>
+                                <span class="parcel-chip chip-winner">Depot</span>
+                            </div>
+                        </div>
+
+                        <!-- Turn-by-Turn Leg Table -->
+                        <div class="table-responsive" style="margin-bottom: 1rem;">
+                            <table class="data-table" style="font-size: 0.78rem;" id="table-tsp-legs">
+                                <thead>
+                                    <tr>
+                                        <th>Leg #</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th style="text-align: right;">Leg Distance</th>
+                                        <th>Road Driving Path</th>
+                                        <th style="text-align: right;">Cumulative Distance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-tsp-legs">
+                                    <!-- Populated dynamically by app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                            <button class="btn btn-secondary btn-sm jump-tab-btn" data-target="sec-delivery-graph" type="button">
+                                <span>Inspect Route on Delivery Graph</span>
+                            </button>
+                            <span style="font-size: 0.73rem; color: var(--text-muted);">All leg distances computed via Dijkstra shortest paths on planar road network.</span>
+                        </div>
+                    </div>
+
+                    <!-- TSP Heuristic Viva Reference Guide -->
+                    <div style="padding: 1rem 1.15rem; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+                        <h4 style="font-size: 0.88rem; color: var(--text-primary); margin-bottom: 0.35rem; font-weight: 700;">TSP Approximation &amp; Viva Voce Defense Notes</h4>
+                        <div style="font-size: 0.76rem; color: var(--text-secondary); line-height: 1.55;">
+                            <p style="margin-bottom: 0.5rem;">
+                                <strong>Why Nearest-Neighbor is a Heuristic:</strong> The Travelling Salesperson Problem (TSP) is NP-hard. An exact exhaustive search requires evaluating $(k-1)! / 2$ permutations, which becomes computationally intractable for larger delivery stop sets. The Nearest-Neighbor heuristic makes an immediate local greedy choice (picking the nearest unvisited stop at each step).
+                            </p>
+                            <p style="margin-bottom: 0.5rem;">
+                                <strong>Suboptimal Risk:</strong> While Nearest Neighbor runs rapidly in polynomial time, it may be forced into an expensive return leg at the end of the tour, meaning it does not guarantee the global minimum circuit.
+                            </p>
+                            <p>
+                                <strong>Total Pipeline Complexity:</strong> $O(k \cdot (V + E) \log V)$ where $k$ is the number of customer delivery locations, $V$ is vertices ($6$), and $E$ is street edges ($10$).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 7: INTEGRATED COURIER PLANNER (FULL 7-STAGE PIPELINE)
+                 ============================================================ -->
+            <section id="sec-courier-planner">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag" style="color: var(--accent-emerald); border-color: var(--accent-emerald-border);">End-to-End Pipeline</span>
+                            <h2>Integrated Courier Planner</h2>
+                            <p class="section-desc">Executes the complete 7-stage algorithm pipeline: Parcel Validation → SLA Merge Sort → 0/1 Knapsack DP → Stop Deduplication → Dijkstra Min-Heap → Nearest-Neighbor TSP → Final Dispatch Manifest.</p>
+                        </div>
+                        <span class="badge-phase badge-complete">Integrated Pipeline Active</span>
+                    </div>
+
+                    <!-- Direct Academic Visual Flowcard: 4-Step End-to-End Demonstration -->
+                    <div class="academic-flowcard-panel" style="background: #0D1527; border: 1px solid rgba(59, 130, 246, 0.35); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.35rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                            <h3 style="font-size: 0.95rem; font-weight: 700; color: #F8FAFC; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10B981;"></span>
+                                Algorithmic Courier Pipeline: The 4 Decision Transformations
+                            </h3>
+                            <span style="font-size: 0.72rem; color: #94A3B8;">Demonstration Guide for Examiner Viva</span>
+                        </div>
+
+                        <div class="flowcard-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem;">
+                            <!-- Step 1 -->
+                            <div class="flowcard-item" style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: var(--radius-sm); padding: 0.9rem;">
+                                <div style="font-size: 0.7rem; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Stage 1: Input Ingestion</div>
+                                <div style="font-size: 0.95rem; font-weight: 700; color: #F1F5F9; margin-bottom: 0.35rem;">12 Candidate Parcels</div>
+                                <div style="font-size: 0.76rem; color: #94A3B8; line-height: 1.45;">Raw CSV dataset totaling <strong>45.6 kg</strong> demand. Schema verified: $w > 0$, $v \ge 0$, 24-hr `HH:MM`.</div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="flowcard-item" style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: var(--radius-sm); padding: 0.9rem;">
+                                <div style="font-size: 0.7rem; font-weight: 700; color: #A855F7; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Stage 2: SLA Prioritization</div>
+                                <div style="font-size: 0.95rem; font-weight: 700; color: #F1F5F9; margin-bottom: 0.35rem;">Merge Sort: O(n log n)</div>
+                                <div style="font-size: 0.76rem; color: #94A3B8; line-height: 1.45;">Stable rank partition: High &gt; Medium &gt; Low with deadline tie-breaking. Tracked comparisons.</div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="flowcard-item" style="background: rgba(6, 78, 59, 0.25); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: var(--radius-sm); padding: 0.9rem;">
+                                <div style="font-size: 0.7rem; font-weight: 700; color: #34D399; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Stage 3: Optimal Loading</div>
+                                <div style="font-size: 0.95rem; font-weight: 700; color: #F1F5F9; margin-bottom: 0.35rem;">0/1 Knapsack DP: O(n · W)</div>
+                                <div style="font-size: 0.76rem; color: #CBD5E1; line-height: 1.45;">Selects <strong>P001, P002, P003</strong>. Payload: <strong>13.5 kg / 15 kg</strong>. Maximized Value: <strong>₹2,500</strong>.</div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="flowcard-item" style="background: rgba(30, 58, 138, 0.25); border: 1px solid rgba(59, 130, 246, 0.45); border-radius: var(--radius-sm); padding: 0.9rem;">
+                                <div style="font-size: 0.7rem; font-weight: 700; color: #60A5FA; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Stage 4: Closed-Loop Tour</div>
+                                <div style="font-size: 0.95rem; font-weight: 700; color: #F1F5F9; margin-bottom: 0.35rem;">Dijkstra + NN TSP</div>
+                                <div style="font-size: 0.76rem; color: #CBD5E1; line-height: 1.45;">Extracts stops {C1, C2, C3}. Closed tour: <strong>Depot → C1 → C2 → C3 → Depot</strong> (<strong>20.6 km</strong>).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Execution Controls -->
+                    <div class="glass-panel" style="background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 1.15rem; margin-bottom: 1.25rem;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: flex-end;">
+                            <div>
+                                <label for="pipeline-input-depot" style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 0.35rem;">Dispatch Depot Hub:</label>
+                                <select id="pipeline-input-depot" class="form-select" style="width: 100%;">
+                                    <option value="Depot" selected>Depot (Central Hub)</option>
+                                    <option value="C1">C1 (North Corridor)</option>
+                                    <option value="C2">C2 (Central Avenue)</option>
+                                    <option value="C3">C3 (East Industrial)</option>
+                                    <option value="C4">C4 (South Residential)</option>
+                                    <option value="C5">C5 (Outer Bypass)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="pipeline-input-capacity" style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 0.35rem;">Vehicle Payload Capacity (kg):</label>
+                                <input type="number" id="pipeline-input-capacity" class="form-input" value="15" min="1" max="100" step="0.5" style="width: 100%;">
+                            </div>
+
+                            <div>
+                                <label for="pipeline-input-sort" style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 0.35rem;">SLA Prioritization Policy:</label>
+                                <select id="pipeline-input-sort" class="form-select" style="width: 100%;">
+                                    <option value="courier_priority" selected>Priority SLA (High &gt; Med &gt; Low)</option>
+                                    <option value="deadline">Earliest SLA Deadline First</option>
+                                    <option value="value">Highest Commercial Value</option>
+                                    <option value="weight">Lowest Parcel Weight</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <button class="btn btn-primary" id="btn-run-complete-pipeline" type="button" style="width: 100%; padding: 0.55rem 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <span>Run Complete Plan</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Execution Stepper (7 Stages Live Progress) -->
+                    <div style="margin-bottom: 1.25rem;">
+                        <div class="panel-header" style="margin-bottom: 0.5rem;">
+                            <div class="panel-title-group">
+                                <span class="section-tag">Algorithm Stepper</span>
+                                <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary);">Sequential Pipeline Stages</h3>
+                            </div>
+                            <span class="badge-phase badge-active" id="pipeline-overall-status">Ready to Run</span>
+                        </div>
+
+                        <div class="pipeline-stepper-grid" id="pipeline-stepper-container">
+                            <!-- Populated dynamically by app.js -->
+                        </div>
+                    </div>
+
+                    <!-- Final Plan Summary KPI Cards -->
+                    <div id="pipeline-kpi-summary" class="summary-cards-grid" style="margin-bottom: 1.25rem; display: none;">
+                        <div class="summary-card accent-emerald">
+                            <div class="sc-header"><span class="sc-title">Selected Parcels</span></div>
+                            <div class="sc-value" id="kpi-pipeline-parcels">—</div>
+                            <div class="sc-subtext" id="kpi-pipeline-parcels-sub">Packed Payload</div>
+                        </div>
+
+                        <div class="summary-card accent-emerald">
+                            <div class="sc-header"><span class="sc-title">Payload Weight</span></div>
+                            <div class="sc-value" id="kpi-pipeline-weight">—</div>
+                            <div class="sc-subtext" id="kpi-pipeline-weight-sub">Capacity Utilization</div>
+                        </div>
+
+                        <div class="summary-card accent-purple">
+                            <div class="sc-header"><span class="sc-title">Optimized Value</span></div>
+                            <div class="sc-value" id="kpi-pipeline-value">—</div>
+                            <div class="sc-subtext">Maximized Revenue (0/1 DP)</div>
+                        </div>
+
+                        <div class="summary-card accent-amber">
+                            <div class="sc-header"><span class="sc-title">Unique Stops</span></div>
+                            <div class="sc-value" id="kpi-pipeline-stops">—</div>
+                            <div class="sc-subtext" id="kpi-pipeline-stops-sub">Deduplicated Destinations</div>
+                        </div>
+
+                        <div class="summary-card accent-blue">
+                            <div class="sc-header"><span class="sc-title">Total Tour Distance</span></div>
+                            <div class="sc-value" id="kpi-pipeline-distance">—</div>
+                            <div class="sc-subtext" id="kpi-pipeline-circuit-sub">Closed Delivery Circuit</div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="sc-header"><span class="sc-title">Pipeline Runtime</span></div>
+                            <div class="sc-value" style="font-size: 1.15rem;" id="kpi-pipeline-runtime">—</div>
+                            <div class="sc-subtext">High-Res Timer</div>
+                        </div>
+                    </div>
+
+                    <!-- Final Dispatch Itinerary Table -->
+                    <div id="pipeline-manifest-section" style="margin-bottom: 1.25rem; display: none;">
+                        <div class="panel-header" style="margin-bottom: 0.5rem;">
+                            <div class="panel-title-group">
+                                <span class="section-tag">Turn-by-Turn Manifest</span>
+                                <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary);">Vehicle Dispatch Itinerary &amp; Parcel Delivery Schedule</h3>
+                            </div>
+                            <span class="badge-phase badge-complete" id="pipeline-legs-count-badge">0 Route Legs</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table" style="font-size: 0.78rem;" id="table-pipeline-itinerary">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 60px;">Leg #</th>
+                                        <th>Origin</th>
+                                        <th>Destination</th>
+                                        <th style="text-align: right;">Distance (km)</th>
+                                        <th style="text-align: right;">Cumulative (km)</th>
+                                        <th>Road Path Traversed</th>
+                                        <th>Parcels Delivered at Stop</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-pipeline-itinerary">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Packed vs Excluded Parcels Breakdown -->
+                    <div id="pipeline-parcels-breakdown-section" style="display: none;">
+                        <div class="panel-header" style="margin-bottom: 0.5rem;">
+                            <div class="panel-title-group">
+                                <span class="section-tag">Payload Decision Details</span>
+                                <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary);">Loaded vs Backlogged Parcel Inventory</h4>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" style="font-size: 0.78rem;">
+                                <thead>
+                                    <tr>
+                                        <th>Parcel ID</th>
+                                        <th style="text-align: right;">Weight</th>
+                                        <th style="text-align: right;">Value</th>
+                                        <th>Deadline</th>
+                                        <th>Priority SLA</th>
+                                        <th>Destination</th>
+                                        <th>Decision Status</th>
+                                        <th>Reasoning</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-pipeline-manifest-parcels">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 8: PERFORMANCE & EMPIRICAL BENCHMARKING
+                 ============================================================ -->
+            <section id="sec-performance">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag" style="color: var(--accent-purple); border-color: rgba(139, 92, 246, 0.4);">Empirical Analysis</span>
+                            <h2>Algorithmic Performance &amp; Scalability Benchmarks</h2>
+                            <p class="section-desc">Empirical execution time measurements collected via high-resolution performance timers (<code>time.perf_counter()</code> / <code>performance.now()</code>) across controlled, reproducible test vectors.</p>
+                        </div>
+                        <span class="badge-phase badge-complete">Phase 4 Benchmarks Verified</span>
+                    </div>
+
+                    <!-- Top Summary & Live Re-run Bar -->
+                    <div class="glass-panel" style="background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 1.15rem; margin-bottom: 1.25rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Recorded Data Points</div>
+                                    <div style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: var(--text-primary);" id="bench-stat-points">29 Measurements</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Profiling Timer</div>
+                                    <div style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: var(--accent-emerald);">time.perf_counter()</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Deterministic Control</div>
+                                    <div style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: var(--accent-blue);">Seed: 42 (Reproducible)</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Algorithms Profiled</div>
+                                    <div style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: var(--accent-purple);">5 Modules</div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-secondary" id="btn-run-browser-benchmark" type="button" style="padding: 0.5rem 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.45rem;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>Re-run In-Browser Benchmark</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4 Scalability SVG Charts Grid -->
+                    <div class="benchmark-charts-grid">
+                        <!-- Chart 1: Merge Sort -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title-group">
+                                    <h4>1. Merge Sort Prioritization</h4>
+                                    <p>Input items n ∈ [10..1000] vs Median Runtime</p>
+                                </div>
+                                <span class="chart-complexity-tag">O(n log n)</span>
+                            </div>
+                            <div class="chart-svg-wrap" id="chart-wrap-sorting">
+                                <!-- SVG injected dynamically -->
+                            </div>
+                            <div class="chart-legend">
+                                <span class="chart-legend-item"><span class="chart-legend-color" style="background: #3B82F6;"></span> Empirical Median (ms)</span>
+                                <span class="chart-legend-item"><span class="chart-legend-color" style="background: rgba(59, 130, 246, 0.3);"></span> Asymptotic Bound</span>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: 0/1 Knapsack DP -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title-group">
+                                    <h4>2. 0/1 Knapsack Dynamic Programming</h4>
+                                    <p>Subproblem cells (n × W) ∈ [225..45,000] vs Runtime</p>
+                                </div>
+                                <span class="chart-complexity-tag">O(n · W)</span>
+                            </div>
+                            <div class="chart-svg-wrap" id="chart-wrap-knapsack">
+                                <!-- SVG injected dynamically -->
+                            </div>
+                            <div class="chart-legend">
+                                <span class="chart-legend-item"><span class="chart-legend-color" style="background: #10B981;"></span> Empirical Median (ms)</span>
+                                <span class="chart-legend-item"><span class="chart-legend-color" style="background: rgba(16, 185, 129, 0.3);"></span> Table Size Scaling</span>
+                            </div>
+                        </div>
+
+                        <!-- Chart 3: Dijkstra Min-Heap -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title-group">
+                                    <h4>3. Dijkstra Shortest Path (Min-Heap)</h4>
+                                    <p>Network Vertices |V| ∈ [6..250] vs Runtime</p>
+                                </div>
+                                <span class="chart-complexity-tag">O((V + E) log V)</span>
+                            </div>
+                            <div class="chart-svg-wrap" id="chart-wrap-dijkstra">
+                                <!-- SVG injected dynamically -->
+                            </div>
+                            <div class="chart-legend">
+                                <span class="chart-legend-item"><span class="chart-legend-color" style="background: #8B5CF6;"></span> Empirical Median (ms)</span>
+                                <span class="chart-legend-item"><span class="chart-legend-color" style="background: rgba(139, 92, 246, 0.3);"></span> Priority Queue Operations</span>
+                            </div>
+                        </div>
+
+                        <!-- Chart 4: Nearest-Neighbor TSP -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title-group">
+                                    <h4>4. Nearest-Neighbor TSP Heuristic</h4>
+                                    <p>Delivery Stops K ∈ [3..24] on |V|=30 graph vs Runtime</p>
+                                </div>
+                                <span class="chart-complexity-tag">O(K · (V+E)log V)</span>
+                            </div>
+                            <div class="chart-svg-wrap" id="chart-wrap-tsp">
+                                <!-- SVG injected dynamically -->
+                            </div>
+                            <div class="chart-legend">
+                                <span class="chart-legend-item"><span class="chart-legend-color" style="background: #F59E0B;"></span> Empirical Median (ms)</span>
+                                <span class="chart-legend-item"><span class="chart-legend-color" style="background: rgba(245, 158, 11, 0.3);"></span> Greedy Tour Construction</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empirical Measurements Table -->
+                    <div style="margin-top: 1.25rem;">
+                        <div class="panel-header" style="margin-bottom: 0.5rem;">
+                            <div class="panel-title-group">
+                                <span class="section-tag">Raw Benchmark Records</span>
+                                <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary);">High-Resolution Profiling Datasets (CSV &amp; JSON Verified)</h3>
+                            </div>
+                            <span class="badge-phase badge-complete" id="benchmark-records-count-badge">29 Records</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table" style="font-size: 0.76rem;" id="table-benchmark-data">
+                                <thead>
+                                    <tr>
+                                        <th>Algorithm</th>
+                                        <th>Category</th>
+                                        <th style="text-align: right;">Scale</th>
+                                        <th>Parameters</th>
+                                        <th style="text-align: right;">Median (ms)</th>
+                                        <th style="text-align: right;">Mean (ms)</th>
+                                        <th style="text-align: right;">Range [Min - Max] (ms)</th>
+                                        <th>Theoretical Complexity</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-benchmark-records">
+                                    <!-- Populated dynamically from JSON or in-browser run -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Viva Voce Empirical Complexity Discussion -->
+                    <div style="margin-top: 1.25rem; padding: 1.15rem; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+                        <h4 style="font-size: 0.9rem; color: var(--text-primary); margin-bottom: 0.5rem; font-weight: 700;">Academic Viva Voce — Empirical Complexity Analysis</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.55;">
+                            <div>
+                                <strong style="color: var(--accent-blue);">1. Merge Sort Empirical Log-Linear Growth:</strong>
+                                <p style="margin-top: 0.25rem;">Empirical timings confirm $O(n \log n)$ scaling without degradation across larger sets ($n=1000$ resolves in ~0.15–0.5 ms). The recursive divide-and-conquer strategy produces guaranteed stable sorting without adversarial $O(n^2)$ worst-case degradation.</p>
+                            </div>
+                            <div>
+                                <strong style="color: var(--accent-emerald);">2. 0/1 Knapsack Pseudo-Polynomial Scaling:</strong>
+                                <p style="margin-top: 0.25rem;">Runtime tracks linearly with subproblem table cardinality $(n \times W)$. For college-scale payloads ($n=15, W=15$), table generation takes under 2.5 ms. As $n \times W$ grows to 45,000 cells, runtime remains well within bounded milliseconds, proving memory-bound feasibility.</p>
+                            </div>
+                            <div>
+                                <strong style="color: var(--accent-purple);">3. Dijkstra Min-Heap Priority Queue Efficiency:</strong>
+                                <p style="margin-top: 0.25rem;">The binary min-heap reduces extract-min operations to $O(\log V)$, keeping single-source shortest path calculation strictly sub-millisecond on the planar delivery graph ($V=6, E=10$) and scaling gracefully to $|V|=250$ in ~13–28 ms.</p>
+                            </div>
+                            <div>
+                                <strong style="color: var(--accent-amber);">4. Nearest-Neighbor TSP Heuristic Feasibility:</strong>
+                                <p style="margin-top: 0.25rem;">Exact TSP requires $O(k!)$ brute force or $O(k^2 \cdot 2^k)$ Held-Karp dynamic programming, failing at $k \ge 20$. Nearest-Neighbor executes in polynomial time (~3–13 ms for 24 stops), providing an immediate viable courier circuit suitable for operational dispatch.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 SECTION 8: DOCUMENTATION & VIVA REFERENCE
+                 ============================================================ -->
+            <section id="sec-documentation">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="section-tag">Academic Documentation</span>
+                            <h2>Coursework Documentation &amp; Viva Defense</h2>
+                            <p class="section-desc">Design justifications, algorithmic recurrences, running instructions, and architecture references.</p>
+                        </div>
+                    </div>
+
+                    <!-- Core Viva Defense Questions -->
+                    <div class="doc-section">
+                        <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.85rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border-subtle);">
+                            Viva Voce Defense Questions &amp; Proofs
+                        </h3>
+
+                        <div class="viva-card">
+                            <div class="viva-q">
+                                <span class="viva-q-num">1.</span>
+                                <span>Why use Merge Sort for Parcel Prioritization?</span>
+                            </div>
+                            <div class="viva-a">
+                                Delivery operations face strict customer SLAs and tight time windows. Merge Sort guarantees a strict worst-case time complexity of <code>O(n log n)</code> with zero degradation on adversarial inputs (unlike QuickSort which degenerates to <code>O(n²)</code> on poor pivot selections). Furthermore, Merge Sort is inherently <strong>stable</strong>, ensuring that parcels with identical priority tiers preserve their original arrival order.
+                            </div>
+                        </div>
+
+                        <div class="viva-card">
+                            <div class="viva-q">
+                                <span class="viva-q-num">2.</span>
+                                <span>Why 0/1 Knapsack Dynamic Programming for vehicle payload packing?</span>
+                            </div>
+                            <div class="viva-a">
+                                Parcels are atomic, physical entities that cannot be split into fractions (unlike the Fractional Knapsack problem which can be solved greedily in <code>O(n log n)</code>). While 0/1 Knapsack is NP-complete in general, with an integer vehicle capacity <code>W</code>, Dynamic Programming solves it pseudo-polynomially in <code>O(n · W)</code> time. Memoizing subproblem solutions in <code>DP[i][w]</code> eliminates overlapping subproblem re-computation and guarantees global optimality.
+                                <div class="viva-formula-badge">
+                                    DP[i][w] = max(DP[i-1][w], value[i-1] + DP[i-1][w - weight[i-1]]) (when weight[i-1] ≤ w)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="viva-card">
+                            <div class="viva-q">
+                                <span class="viva-q-num">3.</span>
+                                <span>Why use Dijkstra's Algorithm for road distances? (Phase 3 Planned)</span>
+                            </div>
+                            <div class="viva-a">
+                                Real urban road networks are planar and sparse with strictly non-negative edge distances (<code>w ≥ 0</code>). Dijkstra's algorithm implemented with a binary min-heap and Adjacency List achieves an optimal running time of <code>O((V + E) log V)</code>. It computes true physical road distances rather than inaccurate straight-line Euclidean approximations.
+                            </div>
+                        </div>
+
+                        <div class="viva-card">
+                            <div class="viva-q">
+                                <span class="viva-q-num">4.</span>
+                                <span>Why use the Nearest-Neighbor Heuristic for TSP? (Phase 3 Planned)</span>
+                            </div>
+                            <div class="viva-a">
+                                The exact Traveling Salesperson Problem is NP-hard (requiring <code>O(k! · k)</code> via brute-force or <code>O(k² · 2^k)</code> via Held-Karp dynamic programming). For real-time courier dispatch, exact methods become impractical as the stop count grows. The Nearest-Neighbor heuristic operates in fast polynomial <code>O(k²)</code> time, iteratively visiting the closest unvisited delivery stop and returning to the depot.
+                            </div>
+                        </div>
+
+                        <div class="viva-card">
+                            <div class="viva-q">
+                                <span class="viva-q-num">5.</span>
+                                <span>What is the space complexity of the 2D DP table and why is it needed?</span>
+                            </div>
+                            <div class="viva-a">
+                                While calculating only the final numerical maximum value requires just <code>O(W)</code> space by keeping two rows, recovering the actual set of selected parcels requires the complete <code>(n + 1) × (W + 1)</code> table to backtrack from cell <code>(n, W)</code> to <code>(0, 0)</code>. Thus, the space complexity is <code>O(n · W)</code>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instructions for Running Application & Tests -->
+                    <div class="doc-section">
+                        <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.85rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border-subtle);">
+                            How to Run the Application &amp; Tests
+                        </h3>
+
+                        <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1.15rem;">
+                            <strong style="color: var(--text-primary); font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">1. Start Local Development Server</strong>
+                            <pre class="code-snippet" style="margin-bottom: 0.85rem;"><code>npm run dev
+# or: node dev-server.js
+# Serves application at http://localhost:3000 with HTTP 206 video range streaming</code></pre>
+
+                            <strong style="color: var(--text-primary); font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">2. Run Node.js Automated Test Suite</strong>
+                            <pre class="code-snippet" style="margin-bottom: 0.85rem;"><code>npm test
+# or: node tests/test_phase2.js
+# Executes 13 unit tests for Sorting & Knapsack (13/13 Passed)</code></pre>
+
+                            <strong style="color: var(--text-primary); font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">3. Run Python Reference Test Suite</strong>
+                            <pre class="code-snippet"><code>python tests/test_phase2.py
+# Executes 11 unit tests for Python sorting and knapsack modules (11/11 Passed)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-container">
+                <p>Mini Courier Planner — Design &amp; Analysis of Algorithms Capstone Project</p>
+                <div class="footer-links">
+                    <span>Phase 1 Complete</span>
+                    <span class="dot">•</span>
+                    <span>Phase 2 Active (Sorting &amp; Knapsack)</span>
+                    <span class="dot">•</span>
+                    <span>Phase 3 Planned (Dijkstra &amp; TSP)</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Viva Defense Modal -->
+    <div class="modal-backdrop" id="modal-viva-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary);">Viva Defense Reference</h3>
+                    <p style="font-size: 0.76rem; color: var(--text-muted);">Core algorithmic justifications for college DAA evaluation</p>
+                </div>
+                <button class="modal-close-btn" id="btn-close-viva" type="button" title="Close modal">✕</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="viva-card">
+                    <div class="viva-q">
+                        <span class="viva-q-num">1.</span>
+                        <span>Why Sorting?</span>
+                    </div>
+                    <div class="viva-a">
+                        To prioritize parcels using deadline, priority tier, and value. Merge Sort provides guaranteed <code>O(n log n)</code> worst-case time and is <strong>stable</strong>, preserving arrival order for equal-priority items.
+                    </div>
+                </div>
+
+                <div class="viva-card">
+                    <div class="viva-q">
+                        <span class="viva-q-num">2.</span>
+                        <span>Why 0/1 Knapsack?</span>
+                    </div>
+                    <div class="viva-a">
+                        Because each parcel is an atomic, indivisible unit (0 or 1), and the delivery vehicle has a strict payload capacity <code>W</code>. Fractional item splitting is physically impossible for packages.
+                    </div>
+                </div>
+
+                <div class="viva-card">
+                    <div class="viva-q">
+                        <span class="viva-q-num">3.</span>
+                        <span>Why Dynamic Programming?</span>
+                    </div>
+                    <div class="viva-a">
+                        It avoids re-computing overlapping subproblems by storing answers in a 2D table <code>DP[i][w]</code>, reducing an exponential <code>O(2^n)</code> brute-force search into a pseudo-polynomial <code>O(n · W)</code> globally optimal solution.
+                    </div>
+                </div>
+
+                <div class="viva-card">
+                    <div class="viva-q">
+                        <span class="viva-q-num">4.</span>
+                        <span>What is the DP State Recurrence?</span>
+                    </div>
+                    <div class="viva-a">
+                        <code>DP[i][w]</code> is the maximum value achieved with first <code>i</code> items within capacity <code>w</code>:
+                        <div class="viva-formula-badge">
+                            DP[i][w] = max(DP[i-1][w], v[i-1] + DP[i-1][w - weight[i-1]])
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viva-card">
+                    <div class="viva-q">
+                        <span class="viva-q-num">5.</span>
+                        <span>What is the Time &amp; Space Complexity?</span>
+                    </div>
+                    <div class="viva-a">
+                        <strong>Time:</strong> <code>O(n · W)</code> subproblem transitions.<br>
+                        <strong>Space:</strong> <code>O(n · W)</code> for the full 2D matrix required for backtracking the selected parcel IDs.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Algorithm Modules -->
+    <script src="src/parcel.js"></script>
+    <script src="src/sorting.js"></script>
+    <script src="src/knapsack.js"></script>
+    <script src="src/graph.js"></script>
+    <script src="src/pipeline.js"></script>
+    <script src="src/benchmark.js"></script>
+    <!-- Application Controller -->
+    <script src="app.js"></script>
+</body>
+</html>
